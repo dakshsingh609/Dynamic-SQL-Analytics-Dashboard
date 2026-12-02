@@ -1,6 +1,8 @@
-streamlit
-pandas
-psycopg2
-plotly
-st-aggrid   # Optional, for enhanced tables
-openpyxl    # For Excel export
+fastapi>=0.115
+uvicorn>=0.30
+streamlit>=1.38
+pandas>=2.2
+psycopg2-binary>=2.9
+plotly>=5.24
+openpyxl>=3.1
+streamlit-aggrid>=1.0

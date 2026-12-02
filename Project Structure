@@ -1,3 +1,6 @@
-dashboard4.py                # Main Streamlit app file
-requirements.txt      # Python dependencies
-README.md             # Project documentation
+api.py                  # FastAPI PostgreSQL API
+dashboard4.py           # Legacy Streamlit interface
+frontend\               # React + Vite application
+tests\                  # API helper tests
+requirements.txt        # Python dependencies
+README.md               # Project documentation

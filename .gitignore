@@ -130,6 +130,10 @@ celerybeat.pid
 # Environments
 .env
 .venv
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+recordings/
 env/
 venv/
 ENV/

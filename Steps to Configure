@@ -1,33 +1,44 @@
-Connect to Database
+Run `api:app` with Uvicorn and the React UI with Vite as described in README.md.
 
-Enter PostgreSQL connection details in the sidebar.
+Connect to PostgreSQL
 
-Click "Connect to Database".
+Enter the host, port, database, username, password, and SSL mode in the sidebar.
+Select Connect database. The workspace discovers accessible schemas and tables.
+When relationships are available, it ranks them and opens the strongest suggested
+match first. The chart starts in Smart pick mode; choose another graph style at
+any time. On desktop, the sidebar and header stay in place while the workspace
+scrolls.
 
-Explore Tables
+Explore
 
-View table names and row counts.
+Choose a schema and table to see a paginated preview, KPIs, and visualizations.
+Use Add filter to search categorical values or set numeric/date ranges. Add
+multiple filters to refine a joined result.
 
-Start analysis in one of the three tabs:
+Map country data
 
-Single Table Analysis
+Choose World map in Visual Explorer. The dashboard can suggest a country field
+named like `country` or `country_code`; otherwise, select a categorical country
+field manually. The map accepts country names and ISO-2, ISO-3, or numeric
+country codes, and colors countries by row count or a numeric aggregation.
+Unmatched values are reported. This map is country-level; state and city maps
+need matching boundary data.
 
-Cross-Table Analysis
+Join tables
 
-Filtered Data & Exports
+Open Joined analysis and use its searchable checklist to select at least two
+connected tables. There is no fixed table-count limit. Declared foreign keys
+are preferred; conventional snake_case and camelCase ID/key references to
+matching primary keys are shown as inferred. Unlinked tables are unavailable
+while selecting a connected group, and bridge tables along the relationship
+path are joined automatically.
 
-Apply Filters
+Understand relationships
 
-Use the Apply Filters expander to select values, ranges, or dates.
+Open Relationships to inspect each declared or inferred link and its source.
 
-View KPIs
+Export
 
-Automatically computed totals, sums, averages, etc., based on your filtered data.
-
-Generate Charts
-
-Choose from automatically suggested visualization types.
-
-Export Results
-
-Download your filtered view as CSV or Excel.
+Open Export to stream the current table selection and filters as CSV or Excel.
+Very large exports remain available as CSV; Excel exports observe the worksheet
+row and column limits.

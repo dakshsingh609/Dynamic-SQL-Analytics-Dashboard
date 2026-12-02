@@ -1,36 +1,60 @@
-# Dynamic SQL Analytics Dashboard
-A Streamlit-based interactive analytics dashboard that allows you to connect to any PostgreSQL database, explore tables, filter data dynamically, auto-detect relationships, compute KPIs, and generate smart visualizations — all without writing SQL manually.
+# SnapSchema
 
-Features
+An interactive React workspace for exploring PostgreSQL databases, schema relationships, filtered data, and visual summaries. A FastAPI service handles connection and query work; the browser never stores database passwords.
 
-Easy DB Connection — Connect to any PostgreSQL database via UI (no code changes needed).
+## Highlights
 
-Table and Schema Exploration — Automatically fetches table names, row counts, and column types.
+- Connect to any accessible PostgreSQL database using its host, port, database, username, password, and SSL mode
+- Discover schemas, tables, columns, and row-count estimates
+- Rank useful tables and relationships, then open a recommended connected view when a safe match exists
+- Read declared foreign keys, including composite keys, and infer conservative snake_case or camelCase ID/key relationships to matching primary keys
+- Search and select connected tables without an arbitrary table-count cap; disconnected tables are marked unavailable, and bridge tables are joined automatically
+- Automatically choose a chart that fits the available date, category, and numeric fields, or select a bar, column, line, area, pie, donut, histogram, or scatter plot
+- Map country-level data as an interactive world choropleth using country names or ISO-2, ISO-3, and numeric codes; choose record count or a numeric aggregation
+- Searchable categorical filters, plus numeric and date ranges across the selected tables
+- Explore interactive charts, KPIs, and paginated results
+- Export the filtered result set as CSV or Excel
+- Keep credentials in server memory for the connection session; they expire after inactivity
+- Keep the desktop navigation and workspace header fixed while the analysis area scrolls independently
 
-Relationship Detection — Auto-detects foreign key and inferred relationships between tables.
+The analytics are schema-adaptive, not universal: they depend on database permissions, recognizable relationships, supported data types, and meaningful field names. The bundled map covers world countries; state, city, and custom-region maps require matching boundary data.
 
-Single Table Analysis — Apply advanced filters, view paginated data, and generate KPIs.
+## Run locally
 
-Cross-Table Analysis — Auto-joins multiple tables based on relationships for combined analysis.
+Install the Python dependencies:
 
-Smart Visualizations — Automatically suggests and generates:
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-Bar Charts
+Start the API in one terminal:
 
-Pie and Donut Charts
+```powershell
+python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000
+```
 
-Line Charts (time trends)
+Start the React development server in a second terminal:
 
-Scatter Plots
+```powershell
+Set-Location frontend
+npm install
+npm run dev
+```
 
-Histograms
+Open the local URL printed by Vite (normally `http://127.0.0.1:5173`).
 
-Stacked Bar Charts
+For a single-process deployment, build the React app and run the API:
 
-KPIs — Auto-generates relevant KPIs based on column type and name heuristics.
+```powershell
+Set-Location frontend
+npm install
+npm run build
+Set-Location ..
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
 
-Data Export — Export filtered views to CSV or Excel.
+The API serves the built UI from `frontend/dist`.
 
-Optimized Performance — Uses caching (st.cache_data) for table metadata and repeated queries.
-
-Interactive Data Tables — Supports st_aggrid if installed, for advanced table features.
+The older `dashboard4.py` Streamlit entry point is retained for compatibility; the React application is the recommended interface.
